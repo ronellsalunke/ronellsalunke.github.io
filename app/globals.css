@@ -2,9 +2,7 @@
 
 @theme inline {
     --font-sans: var(--font-geist), "SF Pro", ui-sans-serif, system-ui, sans-serif;
-    --color-background: var(--background);
     --color-accent: var(--accent);
-    --color-body: var(--body);
     --color-sub: var(--sub);
     --color-highlight: var(--highlight);
     --color-brand: var(--brand);
@@ -20,13 +18,12 @@
     --lh-body: 1.6;
     --background: #ffffff;
     /* Opaque sRGB mixes keep text tiers consistent across color schemes. */
-    --accent: var(--contrast);
-    --body: color-mix(in srgb, var(--contrast) 64%, var(--background));
-    --sub: color-mix(in srgb, var(--contrast) 55%, var(--background));
+    --accent: #000000;
+    --body: color-mix(in srgb, var(--accent) 64%, var(--background));
+    --sub: color-mix(in srgb, var(--accent) 55%, var(--background));
     --highlight: #dadada;
     --brand: #d71921;
-    --contrast: #000000;
-    --link: color-mix(in srgb, var(--contrast) 75%, var(--background));
+    --link: color-mix(in srgb, var(--accent) 75%, var(--background));
     --sh-class: #7aa2f7;
     --sh-sign: #89ddff;
     --sh-string: #9ece6a;
@@ -41,8 +38,8 @@
     :root {
         --background: #000000;
         --highlight: #222222;
-        --contrast: #ffffff;
-        --brand: color-mix(in srgb, #d71921 85%, var(--contrast));
+        --accent: #ffffff;
+        --brand: color-mix(in srgb, #d71921 85%, var(--accent));
     }
 }
 
@@ -54,11 +51,9 @@
 
     body {
         text-rendering: optimizeLegibility;
-        font-weight: 400;
         line-height: var(--lh-ui);
         font-synthesis: none;
         color: var(--body);
-        background-color: var(--background);
     }
 
     ::selection {
@@ -163,24 +158,9 @@
 }
 
 /* Homepage intro: supporting prose sits one tier lighter than body copy.
-   Unlayered so this beats the text-body utility set by the MDX paragraph
-   component. Dark mode follows --sub, so no media query is needed. */
+   Dark mode follows --sub, so no media query is needed. */
 .homepage > p {
     color: var(--sub);
-}
-
-/* Homepage links: emphasis color and brand hover.
-   Unlayered so this beats the utilities set by the MDX link component.
-   Dark mode follows --link and --brand, so no media query is needed. */
-.homepage a {
-    color: var(--link);
-    transition-property: color;
-    transition-timing-function: var(--default-transition-timing-function);
-    transition-duration: var(--default-transition-duration);
-}
-
-.homepage a:hover {
-    color: var(--brand);
 }
 
 /* Distinguish links within prose without relying on color alone. */

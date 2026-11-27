@@ -27,8 +27,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={geist.variable}>
-      <body className="antialiased font-sans">
-        <div className="min-h-screen flex flex-col pt-0 md:pt-8 p-8 bg-background text-body">
+      <body className="antialiased">
+        <div className="min-h-screen flex flex-col pt-0 md:pt-8 p-8">
           <main className="max-w-[60ch] mx-auto w-full space-y-6">
             {children}
           </main>

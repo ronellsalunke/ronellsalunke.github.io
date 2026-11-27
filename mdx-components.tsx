@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { highlight } from 'sugar-high';
 
 type HeadingProps = ComponentPropsWithoutRef<'h1'>;
-type ParagraphProps = ComponentPropsWithoutRef<'p'>;
 type ListProps = ComponentPropsWithoutRef<'ul'>;
 type ListItemProps = ComponentPropsWithoutRef<'li'>;
 type AnchorProps = ComponentPropsWithoutRef<'a'>;
@@ -24,16 +23,10 @@ function formatPostDate(isoDate: string) {
 
 const components = {
   h1: (props: HeadingProps) => (
-    <h1
-      className="font-medium text-[20px] leading-ui pt-12 mb-0 text-accent"
-      {...props}
-    />
+    <h1 className="pt-12 mb-0" {...props} />
   ),
   h2: (props: HeadingProps) => (
-    <h2
-      className="text-accent font-medium text-[20px] leading-ui mt-8 mb-3"
-      {...props}
-    />
+    <h2 className="mt-8 mb-3" {...props} />
   ),
   h3: (props: HeadingProps) => (
     <h3
@@ -42,21 +35,15 @@ const components = {
     />
   ),
   h4: (props: HeadingProps) => <h4 className="font-medium" {...props} />,
-  p: (props: ParagraphProps) => (
-    <p
-      className="text-body text-[16px] leading-body"
-      {...props}
-    />
-  ),
   ol: (props: ListProps) => (
     <ol
-      className="text-body text-[16px] leading-body list-decimal pl-5 space-y-2"
+      className="text-[16px] leading-body list-decimal pl-5 space-y-2"
       {...props}
     />
   ),
   ul: (props: ListProps) => (
     <ul
-      className="text-body text-[16px] leading-body list-disc pl-5 space-y-1"
+      className="text-[16px] leading-body list-disc pl-5 space-y-1"
       {...props}
     />
   ),
@@ -69,7 +56,7 @@ const components = {
   ),
   a: ({ href, children, ...props }: AnchorProps) => {
     const className =
-      'text-link no-underline hover:text-brand transition-colors duration-200';
+      'text-link hover:text-brand transition-colors duration-200';
     if (href?.startsWith('/')) {
       return (
         <Link href={href} className={className} {...props}>
@@ -112,7 +99,7 @@ const components = {
     </p>
   ),
   PostSummary: ({ description }: { description: string }) => (
-    <p className="text-body text-[16px] leading-body">{description}</p>
+    <p>{description}</p>
   ),
 };
 
