@@ -1,0 +1,68 @@
+export const metadata = {
+  title: "Misadventures in Kindle Jailbreaking",
+  description: "",
+  date: "2026-12-08",
+  alternates: {
+    canonical: "/blog/misadventures-in-kindle-jailbreaking",
+  },
+};
+
+# {metadata.title}
+
+<br />
+
+<PostDate date={metadata.date} />
+
+<PostSummary description={metadata.description} />
+
+I have wanted an e-ink reading tablet for the longest time. I think it was around the 2020 lockdown when the thought of picking one up first crossed my mind as I was at home with nothing much to do. Fast forward to a few years later and while the thought did linger at the back of my mind, the increasing hardware prices failed to justify buying one, especially knowing that this would be another purchase to fund the increasing number of random hobbies I had collected like infinity stones over the past couple of years (my Huion drawing tablet weeps in a corner).
+
+Fortunately, I was in luck as [Amogh](https://kat.bio) would be travelling back from Japan and had picked up a lot of used hardware including a Google Pixel, a MacBook and even a Kindle - all in immaculate condition and very reasonably priced. I inquired about the possibility of picking one up for me and to let him pick a model that had a good balance of features to cost given I wasn't one to splurge. After some very quick searching on a site that was a local eBay competitor, we settled on a Kindle Paperwhite 4 (10th Gen) for ~₹3800. It has a front-light for night time reading, is IP67 rated, and has 8gb of storage.
+
+A few months later when I finally got the device and started using it, I quickly came to the conclusion that this might be one of the best purchases I have made that year because this device does one thing but does it really really well. Speaking of the device, it was indeed in immaculate condition. In fact it was so well maintained, you wouldn't be able to tell this is a used device. The display is great, text is crisp and while I have my reservations about the rubberized back I can safely ignore them using a book-style flip case. 
+
+![Kindle](/blog/misadventures-in-kindle-jailbreaking/kindle-initial.jpg "The day I got the Kindle")
+
+I also soon realised that the Kindle isn't without its quirks and there were quite a lot of them:
+
+1. You cannot just copy and paste books from your computer and have them appear in the Kindle's stock interface
+2. You cannot set custom images as your device lock screen, in fact my Kindle was an ad-supported variant that would have displayed ads on the lock screen in supported regions.
+
+The first problem was quickly taken care of by [Calibre](https://calibre-ebook.com/), which can convert epub and cbz files to mobi or azw3 and transfers it to the device. And for a while, that was enough. I breezed through a bunch of books. As for manga, a format that is monochrome at its core, the Kindle felt like the perfect device to read on. As for the second, India not being a region with support for lock screen ads came as a pleasant surprise to me so I wouldn't get any lock screen ads. In fact, there was a toggle in the device settings to instead display the cover of the book you are reading as the lock screen background instead of using one of the Kindle's system screensaver images
+
+However, with time I had started to grow a bit tired of the 'convert to format' workflow. It also felt like no coincidence that around the same time I was started to get recommended videos of people jailbreaking their kindles on my YouTube home feed. Turns out jailbreaking a Kindle opened these devices up quite a lot: you could install a custom launcher called KUAL (Kindle Unified Application Launcher) and throught it launch various apps like a Linux terminal, a dashboard for your smart homes devices or even an entirely different ebook reader application called [KOReader](https://koreader.rocks/). KOReader also has the added benefit of being extremely customisible, supports formats other than azw3 including epubs, cbz, pdf and more which I could just drag and drop from my computer and even has the added benefit of setting custom lock screen images. This was exactly what I was looking for. Plus, it also scratched another itch of mine: having another toy to tinker with.
+
+I am a tinkerer at heart, the first Android phone I owned was rooted and running a bunch of xposed modules and all my phones since till 2022 have been either rooted or running some custom firmware on it. So one fine day I decided that it was about time and headed to the [Kindle Modding Wiki](https://kindlemodding.org/). The Jailbreak method it suggested was `AdBreak`, that used an exploit in the Kindle's lock screen ads. Providence, right? I have an ad supported Kindle and the right jailbreak! I soon learned that what helped me avoid ads, i.e. my region, will only include further steps in the Jailbreak process because I would have to
+
+1. Visit Amazon's device management dashbord and cange my account region to one which supports lock screen ads
+2. Use valid identifying details (email, phone, addresses)
+3. Sett a default credit card and billing address that matches the chosen region!
+4. Sign up for promotional offers
+5. Connect my Kindle to the internet to download ads and wait for ads to appear on the lock screen
+
+And these are just the **pre-requisites** for the actual jailbreak process which includes:
+
+1. Using a script to fill up the device's storage so that a stray update does not download
+2. Running the jailbreak, which was a fairly straightforward set of clicks
+3. Installing a hotfix for the jailbreak to presist and block updates
+4. Installing KUAL
+
+I was annoyed enough to not go ahead with the jailbreak process in its entirety because of the pre-requisites and just continued using the stock interface with Calibre to copy books over for the meanwhile. I was also cautious to not connect my device to the internet, lest it download a newer firmware on which there were no known jailbreak methods.
+
+A few months later, I randomly visited the Kindle Modding wiki again and found the site to be quite different compared to the last time I visited it. A common complaint I had observed in a bunch of the "I jailbroke my Kindle" YouTube videos was that the guides were a bit confusing or overwhelming. The updated site aimed to fix that but I found it to only slow me down. I know what exact model and firmware my Kindle is on so navigating through the older site felt like it involved fewer steps. Now to find the right jaibreak through the wizard you need to enter the first few characters of your device's serial number with no way to bypass it. After some back and forth between the Kindle and my PC the wizard decided that the `SpiderCat` jailbreak was best suited for the device which was different from last time. The steps also seemed significantly easier:
+
+1. Copy over the exploit - it is already packaged as an azw3 file
+2. The file shows up as a book in your library, simply open it and let the script do its magic
+
+This turned out great because Spidercat being a modern jailbreak had a bunch of nice to haves: it automatically disables updates and even ships with a package manager called KPM that worked similarly to CLI package managers. Installing KOReader was ridiculously simple because you could access KPM right from the search bar on the Kindle's home screen:
+
+```
+;kpm update
+;kpm install koreader
+```
+
+So now I have a rooted Kindle with KOReader and all my problems are hopefully non-existent now, but they weren't really. KOReader's stock interface is definitely not as user friedly as the stock Kindle interface, and while I don't need to convert books to azw3 to make them available on a Kindle, I now need to exit KOReader every time I want to transfer a book over because KOReader doesn't support USB mass storage (or even MTP on Kindles for that matter) out of the box. On the UI front, there are alternative 'skins' like [ZenOS](https://github.com/xZenLabs/zen-os) and [SimpleUI](https://github.com/doctorhetfield-cmd/simpleui.koplugin) among others but all of the KOReader plugins I tried to enable some form of wired transfer without exiting to the stock interface didn't seem to work. I am aware of all sorts of crazy shenanigans with [Calibre Web](https://github.com/janeczku/calibre-web) and OPDS libraries and I am equal parts curious and excited to try them out and will document my findings here when I eventually do.
+
+And that's how I am currently using my Kindle - Koreader for reading with a folder of custom lock screen wallpapers
+
+![Kindle](/blog/misadventures-in-kindle-jailbreaking/kindle-final.jpeg "The final result")
